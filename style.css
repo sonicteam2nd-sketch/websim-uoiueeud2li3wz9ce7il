@@ -1,0 +1,842 @@
+body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+    padding: 20px;
+    box-sizing: border-box;
+    transition: background-color 0.5s ease-in-out;
+    --mode-transition-color: rgba(255, 255, 0, 0.8);
+    position: relative;
+    z-index: 0;
+    background: linear-gradient(to bottom, #222, #333);
+    color: #eee;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* --- Mouth Styles --- */
+.letter .mouth {
+    position: absolute;
+    bottom: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30%;
+    height: 10%;
+    background-color: rgba(0, 0, 0, 0.8);
+    border-radius: 50%;
+    transition: height 0.1s ease-out, background-color 0.3s ease-in-out;
+    z-index: 2;
+}
+
+.letter .mouth-open {
+    height: 30%;
+    border-radius: 50% 50% 0 0;
+    background-color: rgba(200, 0, 0, 0.9);
+}
+
+/* --- Mode Specific Backgrounds --- */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    transition: opacity 0.5s ease-in-out;
+    background-size: cover;
+    background-position: center center;
+    opacity: 1;
+}
+
+/* Default Letters Mode Background */
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek)::before {
+    background-color: #f0f0f0;
+    background-image: radial-gradient(circle, #ffffff60 1px, transparent 1px);
+    background-size: 30px 30px;
+    animation: moveBackgroundLetters 15s ease-in-out infinite alternate;
+}
+
+@keyframes moveBackgroundLetters {
+    0% { background-position: 0 0; }
+    100% { background-position: 60px 60px; }
+}
+
+/* Numbers Mode Background */
+body.mode-numbers::before {
+    background-color: #4A0E0E;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><circle cx="20" cy="20" r="4" fill="rgba(255, 50, 50, 0.4)"/></svg>');
+    background-size: 40px 40px;
+    animation: pulseBackgroundNumbers 3s ease-in-out infinite alternate;
+}
+
+@keyframes pulseBackgroundNumbers {
+    0% { background-size: 40px 40px; opacity: 1; }
+    100% { background-size: 36px 36px; opacity: 0.8; }
+}
+
+/* Symbols Mode Background */
+body.mode-symbols::before {
+    background-color: #1A051D;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="25" height="25"><rect width="25" height="25" fill="rgba(0,255,0,0.15)"/><path d="M0,0 L25,25 M25,0 L0,25" stroke="rgba(0,255,0,0.2)" stroke-width="1.5"/></svg>');
+    background-size: 25px 25px;
+    animation: flickerBackgroundSymbols 0.8s steps(8) infinite;
+}
+
+@keyframes flickerBackgroundSymbols {
+    0% { opacity: 1; }
+    50% { opacity: 0.9; }
+    100% { opacity: 1; }
+}
+
+/* GeoGlitch Mode Background */
+body.mode-geoglitch::before {
+    background-color: #0f1a2a;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><rect width="40" height="40" fill="rgba(255,255,255,0.08)"/><path d="M0,0 L20,20 L40,0 M0,40 L20,20 L40,40" stroke="rgba(255,0,0,0.3)" stroke-width="1.5"/></svg>');
+    background-size: 40px 40px;
+    animation: geometricShift 8s linear infinite;
+}
+
+@keyframes geometricShift {
+    0% { background-position: 0 0; }
+    100% { background-position: 80px 80px; }
+}
+
+/* Unused Mode Background */
+body.mode-unused::before {
+  background-color: #000;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50"><rect width="50" height="50" fill="rgba(0,0,0,0)"/><path d="M0,0 L50,50 M50,0 L0,50" stroke="rgba(255,0,0,0.4)" stroke-width="3"/></svg>');
+  animation: glitchBackground 0.3s steps(6) infinite;
+  opacity: 1;
+}
+
+@keyframes glitchBackground {
+  0% { background-position: 0 0; }
+  25% { background-position: 15px 15px; }
+  50% { background-position: -15px -15px; }
+  75% { background-position: 8px -8px; }
+  100% { background-position: 0 0; }
+}
+
+/* Pi Mode Background */
+/*
+body.mode-pi::before {
+    background-color: #111;
+    background-image: radial-gradient(circle, #444 1px, transparent 1px);
+    background-size: 40px 40px;
+    animation: breathePi 10s ease-in-out infinite alternate;
+}
+
+@keyframes breathePi {
+    0% { background-size: 40px 40px; opacity: 0.9; }
+    100% { background-size: 44px 44px; opacity: 1; }
+}
+*/
+
+/* Greek Mode Background */
+body.mode-greek::before {
+    background-color: #0A0115; /* Dark, mystical background */
+    background-image: radial-gradient(circle, rgba(147, 112, 219, 0.3) 1px, transparent 1.5px); /* Faint purple dots */
+    background-size: 35px 35px;
+    animation: etherealFlow 20s ease-in-out infinite alternate;
+}
+
+@keyframes etherealFlow {
+    0% { background-position: 0 0; }
+    100% { background-position: 70px 70px; }
+}
+
+#singing-letters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 100%;
+    transition: gap 0.3s ease, transform 0.5s ease-in-out, opacity 0.5s ease-in-out;
+    will-change: transform, opacity, gap;
+}
+
+/* Enhanced transition effect */
+body.transitioning-mode #singing-letters {
+    transform: scale(0.8);
+    opacity: 0;
+}
+
+#mode-transition-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--mode-transition-color);
+    z-index: 999;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+    animation: none;
+}
+
+body.transitioning-mode #mode-transition-overlay {
+    animation: transitionFlash 0.6s ease-in-out forwards;
+}
+
+@keyframes transitionFlash {
+    0% { opacity: 0; background-color: var(--mode-transition-color); }
+    50% { opacity: 1; background-color: var(--mode-transition-color); }
+    100% { opacity: 0; background-color: var(--mode-transition-color); }
+}
+
+.letter {
+    font-weight: bold;
+    cursor: pointer;
+    user-select: none;
+    padding: 5px; /* Added padding to give content breathing room */
+    min-width: 6.5vw; /* Reduced min-width for better fitting on mobile */
+    font-size: 6.5vw; /* Reduced default font-size */
+    text-align: center;
+    box-sizing: border-box;
+    border-radius: 15px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.1s ease-out, background-color 0.3s ease-in-out, font-size 0.3s ease, opacity 0.1s ease, border-radius 0.3s ease;
+    will-change: transform, background-color, font-size, opacity, border-radius;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transform: translate(var(--random-x, 0px), var(--random-y, 0px)) rotate(var(--random-rotate, 0deg));
+    text-shadow: 0 0 5px rgba(0,0,0,0.2);
+    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* Add hover shadow */
+.letter:hover {
+    box-shadow: 3px 3px 12px rgba(0, 0, 0, 0.5);
+}
+
+.letter::before,
+.letter::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    transition: transform 0.15s ease-out, opacity 0.15s ease-out, background-color 0.3s ease-in-out, border-radius 0.3s ease;
+    will-change: transform, opacity, background-color, border-radius;
+}
+
+/* --- Letters Mode Animations --- */
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) .letter {
+    animation: floatLetter 5s ease-in-out infinite alternate;
+    background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(0,0,0,0.2));
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+@keyframes floatLetter {
+    0% { transform: translate(var(--random-x, 0px), var(--random-y, 0px)) rotate(var(--random-rotate, 0deg)) scale(1); }
+    50% { transform: translate(calc(var(--random-x, 0px) - 3px), calc(var(--random-y, 0px) - 8px)) rotate(calc(var(--random-rotate, 0deg) + 2deg)) scale(1.05); }
+    100% { transform: translate(var(--random-x, 0px), calc(var(--random-y, 0px) + 8px)) rotate(calc(var(--random-rotate, 0deg) - 2deg)) scale(1); }
+}
+
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) .letter:hover {
+    transform: scale(1.1) translate(var(--random-x, 0px), var(--random-y, 0px)) rotate(var(--random-rotate, 0deg));
+    animation-play-state: paused;
+}
+
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) .letter::before,
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) .letter::after {
+    background-color: rgba(0, 0, 0, 0.9);
+    border-radius: 50%;
+    opacity: 1;
+    transform: scale(1);
+    animation: organicPulseLetters 3s infinite ease-in-out alternate;
+}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) .letter::before { width: 25%; height: 25%; top: 20%; left: 18%; }
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) .letter::after { width: 25%; height: 25%; top: 20%; right: 18%; }
+
+@keyframes organicPulseLetters {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.3, 0.7); opacity: 0.8; }
+}
+
+/* --- Numbers Mode Animations --- */
+body.mode-numbers .letter {
+    animation: bob-number 2.5s ease-in-out infinite alternate;
+    color: white;
+    border-radius: 5px;
+    background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(0,0,0,0.2));
+}
+
+@keyframes bob-number {
+    0%, 100% { transform: translateY(0) translate(var(--random-x, 0px), var(--random-y, 0px)) rotate(var(--random-rotate, 0deg)); }
+    50% { transform: translateY(-10px) translate(var(--random-x, 0px), var(--random-y, 0px)) rotate(var(--random-rotate, 0deg)); }
+}
+
+body.mode-numbers .letter::before,
+body.mode-numbers .letter::after {
+    background-color: rgba(255, 0, 0, 1);
+    border-radius: 2px;
+    opacity: 1;
+    transform: scale(1);
+    animation: strictPulseNumbers 1.5s infinite steps(4);
+}
+body.mode-numbers .letter::before { width: 20%; height: 50%; top: 15%; left: 20%; }
+body.mode-numbers .letter::after { width: 20%; height: 50%; top: 15%; right: 20%; }
+
+@keyframes strictPulseNumbers {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    25%, 75% { opacity: 0.6; transform: scale(1.2, 0.8); }
+    50% { opacity: 1; transform: scale(0.8, 1.2); }
+}
+
+/* --- Symbols Mode Animations --- */
+body.mode-symbols .letter {
+    animation: jitterSymbol 1s steps(8) infinite;
+    color: lime;
+    text-shadow: 0 0 10px rgba(0,255,0,0.7);
+    border-radius: 0;
+    background: linear-gradient(145deg, rgba(0,255,0,0.1), rgba(0,0,0,0.2));
+}
+
+@keyframes jitterSymbol {
+    0%, 100% {
+        transform: translate(var(--random-x, 0px), var(--random-y, 0px)) rotate(var(--random-rotate, 0deg));
+    }
+    25% {
+         transform: translate(calc(var(--random-x, 0px) + 3px), calc(var(--random-y, 0px) - 3px)) rotate(calc(var(--random-rotate, 0deg) + 4deg));
+    }
+     50% {
+         transform: translate(calc(var(--random-x, 0px) - 3px), calc(var(--random-y, 0px) + 3px)) rotate(calc(var(--random-rotate, 0deg) - 4deg));
+    }
+    75% {
+         transform: translate(calc(var(--random-x, 0px) + 2px), calc(var(--random-y, 0px) + 2px)) rotate(calc(var(--random-rotate, 0deg) + 2deg));
+    }
+}
+
+body.mode-symbols .letter::before,
+body.mode-symbols .letter::after {
+    background-color: rgba(0, 255, 0, 0.9);
+    border-radius: 0;
+    opacity: 1;
+    transform: scale(1);
+    animation: glitchSymbols 0.6s infinite steps(5);
+}
+body.mode-symbols .letter::before { width: 40%; height: 40%; top: 30%; left: 10%; }
+body.mode-symbols .letter::after { width: 40%; height: 40%; top: 30%; right: 10%; }
+
+@keyframes glitchSymbols {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    25% { opacity: 0.1; transform: scale(0.4, 1.6); }
+    50% { opacity: 0.9; transform: scale(1.6, 0.4); }
+    75% { opacity: 0.3; transform: scale(0.6, 0.6); }
+}
+
+/* --- GeoGlitch Mode Animations --- */
+body.mode-geoglitch .letter {
+    animation: geoGlitchShift 1.5s steps(10) infinite;
+    color: white;
+    text-shadow: 0 0 15px rgba(255, 0, 0, 0.7), 0 0 15px rgba(0, 191, 255, 0.7);
+    border-radius: 0;
+    background: linear-gradient(145deg, rgba(0,191,255,0.1), rgba(255,0,0,0.1));
+    border: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+@keyframes geoGlitchShift {
+    0%, 100% {
+        transform: translate(var(--random-x, 0px), var(--random-y, 0px)) rotate(var(--random-rotate, 0deg));
+    }
+    20% {
+         transform: translate(calc(var(--random-x, 0px) + 5px), calc(var(--random-y, 0px) - 5px)) rotate(calc(var(--random-rotate, 0deg) + 8deg));
+         opacity: 0.8;
+    }
+    40% {
+         transform: translate(calc(var(--random-x, 0px) - 6px), calc(var(--random-y, 0px) + 6px)) rotate(calc(var(--random-rotate, 0deg) - 8deg));
+         opacity: 0.7;
+    }
+    60% {
+         transform: translate(calc(var(--random-x, 0px) + 3px), calc(var(--random-y, 0px) + 3px)) rotate(calc(var(--random-rotate, 0deg) + 5deg));
+         opacity: 0.8;
+    }
+    80% {
+        transform: translate(calc(var(--random-x, 0px) - 2px), calc(var(--random-y, 0px) - 2px)) rotate(calc(var(--random-rotate, 0deg) - 3deg));
+        opacity: 0.7;
+    }
+}
+
+body.mode-geoglitch .letter::before,
+body.mode-geoglitch .letter::after {
+    opacity: 1;
+    transform: scale(1);
+    animation: geoPulse 0.8s infinite steps(8);
+}
+body.mode-geoglitch .letter::before {
+    background-color: rgba(0, 191, 255, 0.9);
+    width: 50%;
+    height: 15%;
+    top: 25%;
+    left: 25%;
+}
+body.mode-geoglitch .letter::after {
+    background-color: rgba(255, 0, 0, 0.9);
+    width: 15%;
+    height: 50%;
+    top: 25%;
+    left: 42.5%;
+}
+
+@keyframes geoPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.2; transform: scale(0.4, 1.6); }
+}
+
+/* --- Unused Mode Animations */
+body.mode-unused .letter {
+  animation: pulseDistort 0.8s ease-in-out infinite alternate;
+  color: red;
+  text-shadow: 0 0 10px rgba(255, 0, 0, 1), 0 0 20px rgba(255, 0, 0, 0.7);
+  border-radius: 0;
+  background: linear-gradient(145deg, rgba(255,0,0,0.1), rgba(0,0,0,0.2));
+  border: 1px solid rgba(255, 0, 0, 0.2);
+}
+
+@keyframes pulseDistort {
+    0% { transform: scale(1) translate(var(--random-x, 0px), var(--random-y, 0px)) rotate(var(--random-rotate, 0deg)); }
+    50% { transform: scale(1.2) translate(calc(var(--random-x, 0px) + 3px), calc(var(--random-y, 0px) - 3px)) rotate(calc(var(--random-rotate, 0deg) + 5deg)); }
+    100% { transform: scale(1) translate(var(--random-x, 0px), var(--random-y, 0px)) rotate(var(--random-rotate, 0deg)); }
+}
+
+body.mode-unused .letter::before,
+body.mode-unused .letter::after {
+    background-color: rgba(255, 0, 0, 1);
+    border-radius: 0;
+    opacity: 0.6;
+    transform: scale(0.9);
+    animation: glitchUnused 0.5s infinite steps(5);
+}
+
+body.mode-unused .letter::before { width: 25%; height: 25%; top: 8%; left: 10%; }
+body.mode-unused .letter::after { width: 25%; height: 25%; bottom: 8%; right: 10%; }
+
+@keyframes glitchUnused {
+    0%, 100% { opacity: 0.6; transform: scale(0.9); }
+    25% { opacity: 0; transform: scale(0.4, 1.4); }
+    50% { opacity: 0.4; transform: scale(1.4, 0.4); }
+    75% { opacity: 0; transform: scale(0.6, 0.6); }
+}
+
+/* --- Greek Mode Animations --- */
+body.mode-greek .letter {
+    animation: floatGreek 6s ease-in-out infinite alternate;
+    color: #DDA0DD; /* Plum color */
+    text-shadow: 0 0 8px rgba(221, 160, 221, 0.6), 0 0 15px rgba(221, 160, 221, 0.4);
+    border-radius: 50%; /* Rounded for ethereal feel */
+    background: linear-gradient(145deg, rgba(147,112,219,0.1), rgba(0,0,0,0.3)); /* Subtle purple gradient */
+    border: 1px solid rgba(147, 112, 219, 0.2);
+}
+
+@keyframes floatGreek {
+    0% { transform: translate(var(--random-x, 0px), var(--random-y, 0px)) rotate(var(--random-rotate, 0deg)) scale(1); }
+    50% { transform: translate(calc(var(--random-x, 0px) - 5px), calc(var(--random-y, 0px) - 10px)) rotate(calc(var(--random-rotate, 0deg) + 3deg)) scale(1.08); }
+    100% { transform: translate(var(--random-x, 0px), calc(var(--random-y, 0px) + 10px)) rotate(calc(var(--random-rotate, 0deg) - 3deg)) scale(1); }
+}
+
+body.mode-greek .letter::before,
+body.mode-greek .letter::after {
+    background-color: rgba(147, 112, 219, 0.8); /* Purple eyes */
+    border-radius: 50%;
+    opacity: 1;
+    transform: scale(1);
+    animation: subtleGlowGreek 4s infinite ease-in-out alternate;
+}
+body.mode-greek .letter::before { width: 30%; height: 30%; top: 20%; left: 15%; }
+body.mode-greek .letter::after { width: 30%; height: 30%; top: 20%; right: 15%; }
+
+@keyframes subtleGlowGreek {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.1); }
+}
+
+/* --- Click Animations --- */
+.letter.clicked {
+    animation-play-state: running !important;
+    transform-origin: center;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.6);
+}
+
+.letter.clicked::before,
+.letter.clicked::after {
+    animation-play-state: paused;
+    transition: transform 0.1s ease-out, opacity 0.1s ease;
+}
+
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) .letter.clicked {
+    animation: bounce 0.2s ease-out forwards;
+}
+
+@keyframes bounce {
+    0% { transform: translate(var(--random-x, 0px), var(--random-y, 0px)) rotate(var(--random-rotate, 0deg)) scale(1); }
+    50% { transform: translate(var(--random-x, 0px), calc(var(--random-y, 0px) - 15px)) rotate(var(--random-rotate, 0deg)) scale(1.15, 0.85); }
+    100% { transform: translate(var(--random-x, 0px), var(--random-y, 0px)) rotate(var(--random-rotate, 0deg)) scale(1); }
+}
+
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) .letter.clicked::before,
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) .letter.clicked::after {
+    transform: scale(0.4);
+    opacity: 0.9;
+}
+
+body.mode-numbers .letter.clicked {
+    animation: shake 0.2s ease-out forwards;
+}
+
+@keyframes shake {
+    0% { transform: translate(var(--random-x, 0px), var(--random-y, 0px)) rotate(var(--random-rotate, 0deg)); }
+    25% { transform: translate(calc(var(--random-x, 0px) + 8px), var(--random-y, 0px)) rotate(calc(var(--random-rotate, 0deg) + 5deg)); }
+    50% { transform: translate(var(--random-x, 0px), var(--random-y, 0px)) rotate(var(--random-rotate, 0deg)); }
+    75% { transform: translate(calc(var(--random-x, 0px) - 8px), var(--random-y, 0px)) rotate(calc(var(--random-rotate, 0deg) - 5deg)); }
+    100% { transform: translate(var(--random-x, 0px), var(--random-y, 0px)) rotate(var(--random-rotate, 0deg)); }
+}
+
+body.mode-numbers .letter.clicked::before,
+body.mode-numbers .letter.clicked::after {
+    transform: scale(1.4, 0.6);
+    opacity: 1;
+}
+
+body.mode-symbols .letter.clicked {
+    animation: pulse-glow 0.2s ease-out forwards;
+    box-shadow: 0 0 25px rgba(0, 255, 0, 1), 0 0 40px rgba(0, 255, 0, 0.8);
+}
+
+@keyframes pulse-glow {
+    0% { transform: scale(1) translate(var(--random-x, 0px), var(--random-y, 0px)) rotate(var(--random-rotate, 0deg)); }
+    50% { transform: scale(1.15) translate(var(--random-x, 0px), var(--random-y, 0px)) rotate(var(--random-rotate, 0deg)); }
+    100% { transform: scale(1) translate(var(--random-x, 0px), var(--random-y, 0px)) rotate(var(--random-rotate, 0deg)); }
+}
+
+body.mode-symbols .letter.clicked::before,
+body.mode-symbols .letter.clicked::after {
+    transform: scale(0.7) rotate(45deg);
+    opacity: 0.6;
+}
+
+body.mode-geoglitch .letter.clicked {
+    animation: geoClickGlitch 0.25s ease-out forwards;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 1), 0 0 20px rgba(0, 191, 255, 1);
+}
+
+@keyframes geoClickGlitch {
+    0% {
+        transform: translate(var(--random-x, 0px), var(--random-y, 0px)) rotate(var(--random-rotate, 0deg));
+        opacity: 1;
+    }
+    50% {
+        transform: translate(calc(var(--random-x, 0px) + 8px), calc(var(--random-y, 0px) + 8px)) rotate(calc(var(--random-rotate, 0deg) + 15deg)) scale(0.8, 1.2);
+        opacity: 0.3;
+    }
+    100% {
+        transform: translate(var(--random-x, 0px), var(--random-y, 0px)) rotate(var(--random-rotate, 0deg));
+        opacity: 1;
+    }
+}
+
+body.mode-unused .letter.clicked {
+    animation: flickerRed 0.15s ease-out forwards;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 1), 0 0 30px rgba(255, 0, 0, 0.7);
+}
+
+@keyframes flickerRed {
+    0% { transform: scale(1) translate(var(--random-x, 0px), var(--random-y, 0px)) rotate(var(--random-rotate, 0deg)); }
+    50% { transform: scale(1.2) translate(var(--random-x, 0px), var(--random-y, 0px)) rotate(var(--random-rotate, 0deg)); }
+    100% { transform: scale(1) translate(var(--random-x, 0px), var(--random-y, 0px)) rotate(var(--random-rotate, 0deg)); }
+}
+
+body.mode-unused .letter.clicked::before,
+body.mode-unused .letter.clicked::after {
+    transform: scale(0.6) rotate(45deg);
+    opacity: 0;
+}
+
+body.mode-greek .letter.clicked {
+    animation: subtlePulseGreek 0.3s ease-out forwards;
+    box-shadow: 0 0 20px rgba(147, 112, 219, 1), 0 0 35px rgba(147, 112, 219, 0.7);
+}
+
+@keyframes subtlePulseGreek {
+    0% { transform: scale(1) translate(var(--random-x, 0px), var(--random-y, 0px)) rotate(var(--random-rotate, 0deg)); }
+    50% { transform: scale(1.1) translate(var(--random-x, 0px), var(--random-y, 0px)) rotate(var(--random-rotate, 0deg)); }
+    100% { transform: scale(1) translate(var(--random-x, 0px), var(--random-y, 0px)) rotate(var(--random-rotate, 0deg)); }
+}
+
+/* --- Explosion Animation for T and # --- */
+@keyframes explode {
+    0% {
+        opacity: 1;
+        transform: translate(var(--random-x, 0px), var(--random-y, 0px)) rotate(var(--random-rotate, 0deg)) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(calc(var(--random-x, 0px) + (random() - 0.5) * 100px), calc(var(--random-y, 0px) + (random() - 0.5) * 100px)) rotate(calc(var(--random-rotate, 0deg) + (random() - 0.5) * 180deg)) scale(0);
+    }
+}
+
+#singing-t.clicked,
+#singing-symbol-hash.clicked {
+    animation: explode 0.5s ease-out forwards !important;
+    opacity: 1;
+    display: flex !important;
+}
+
+#singing-t.clicked::before,
+#singing-t.clicked::after,
+#singing-symbol-hash.clicked::before,
+#singing-symbol-hash.clicked::after {
+    animation: none !important;
+    opacity: 0 !important;
+}
+
+/* --- Display logic (handled by JS, but keeping selectors for clarity) --- */
+#singing-letters .letter {
+    display: none;
+}
+
+/* --- Particle Effects --- */
+.particle {
+    position: absolute;
+    pointer-events: none;
+    opacity: 1;
+    width: var(--size, 12px);
+    height: var(--size, 12px);
+    transition: none;
+    box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes particle-fade-move {
+    0% {
+        opacity: 1;
+        transform: translate(var(--start-x), var(--start-y)) rotate(var(--rotate, 0deg));
+    }
+    100% {
+        opacity: 0;
+        transform: translate(calc(var(--start-x) + var(--move-x)), calc(var(--start-y) + var(--move-y))) rotate(var(--rotate, 0deg));
+    }
+}
+
+.particle-letters {
+    background-color: yellow;
+    border-radius: 50%;
+}
+
+.particle-numbers {
+    background-color: red;
+    border-radius: 2px;
+}
+
+.particle-symbols {
+    background-color: lime;
+    border-radius: 0;
+    transform: translate(var(--start-x), var(--start-y)) rotate(calc(var(--rotate, 0deg) + 45deg));
+}
+
+.particle-geoglitch {
+    background-color: cyan;
+    box-shadow: 0 0 5px red;
+    border-radius: 0;
+}
+
+.particle-unused {
+  background-color: red;
+  box-shadow: 0 0 5px black;
+  border-radius: 50%;
+}
+
+.particle-greek {
+    background-color: #DDA0DD; /* Plum color */
+    border-radius: 50%;
+    box-shadow: 0 0 5px rgba(147, 112, 219, 0.7); /* Purple glow */
+}
+
+/*
+.particle-pi {
+    background-color: #888;
+    border-radius: 5px;
+    box-shadow: 0 0 5px #333;
+}
+*/
+
+/* --- Letter Specific Colors (Adjusted for new themes) --- */
+
+/* Letters Mode Colors (Mostly kept bright) */
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-a { background-color: #FF6347; color: white;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-b { background-color: #4682B4; color: white;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-c { background-color: #32CD32; color: white;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-d { background-color: #FFD700; color: black;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-e { background-color: #9370DB; color: white;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-f { background-color: #20B2AA; color: white;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-g { background-color: #FF8C00; color: black;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-h { background-color: #BA55D3; color: white;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-i { background-color: #7B68EE; color: white;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-uppercase):not(.mode-pi):not(.mode-greek) #singing-j { background-color: #00CED1; color: white;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-k { background-color: #FF69B4; color: white;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-l { background-color: #ADFF2F; color: black;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-m { background-color: #FF4500; color: white;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-n { background-color: #1E90FF; color: white;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-o { background-color: #DAA520; color: black;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-p { background-color: #8A2BE2; color: white;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-q { background-color: #00FA9A; color: white;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-r { background-color: #DC143C; color: white;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-s { background-color: #00FFFF; color: black;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-t { background-color: #F08080; color: black;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-u { background-color: #4169E1; color: white;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-v { background-color: #FF00FF; color: white;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-w { background-color: #FFFF00; color: black;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-x { background-color: #8B4513; color: white;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-y { background-color: #D2B48C; color: black;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-z { background-color: #A0522D; color: white;}
+
+/* Numbers Mode Colors (Red scale) */
+body.mode-numbers #singing-0 { background-color: #800000; color: white;}
+body.mode-numbers #singing-1 { background-color: #A52A2A; color: white;}
+body.mode-numbers #singing-2 { background-color: #B22222; color: white;}
+body.mode-numbers #singing-3 { background-color: #DC143C; color: white;}
+body.mode-numbers #singing-4 { background-color: #FF0000; color: white;}
+body.mode-numbers #singing-5 { background-color: #FF6347; color: white;}
+body.mode-numbers #singing-6 { background-color: #FF7F50; color: white;}
+body.mode-numbers #singing-7 { background-color: #CD5C5C; color: white;}
+body.mode-numbers #singing-8 { background-color: #E9967A; color: white;}
+body.mode-numbers #singing-9 { background-color: #FA8072; color: white;}
+
+/* Symbols Mode Colors (Green/Cyan scale) */
+body.mode-symbols #singing-symbol-exclamation { background-color: #006400; color: lime;}
+body.mode-symbols #singing-symbol-at { background-color: #556B2F; color: lime;}
+body.mode-symbols #singing-symbol-hash { background-color: #8FBC8F; color: black;}
+body.mode-symbols #singing-symbol-dollar { background-color: #2E8B57; color: lime;}
+body.mode-symbols #singing-symbol-percent { background-color: #3CB371; color: black;}
+body.mode-symbols #singing-symbol-caret { background-color: #008080; color: cyan;}
+body.mode-symbols #singing-symbol-ampersand { background-color: #00FFFF; color: black;}
+body.mode-symbols #singing-symbol-star { background-color: #40E0D0; color: black;}
+body.mode-symbols #singing-symbol-open-paren { background-color: #20B2AA; color: white;}
+body.mode-symbols #singing-symbol-close-paren { background-color: #00CED1; color: white;}
+body.mode-symbols #singing-symbol-minus { background-color: #48D1CC; color: black;}
+body.mode-symbols #singing-symbol-underscore { background-color: #AFEEEE; color: black;}
+body.mode-symbols #singing-symbol-equals { background-color: #7FFFD4; color: black;}
+body.mode-symbols #singing-symbol-plus { background-color: #66CDAA; color: black;}
+body.mode-symbols #singing-symbol-open-bracket { background-color: #AFDAF0; color: black;} /* Adjusting for visibility */
+body.mode-symbols #singing-symbol-close-bracket { background-color: #AFDAF0; color: black;} /* Adjusting for visibility */
+body.mode-symbols #singing-symbol-open-brace { background-color: #778899; color: white;}
+body.mode-symbols #singing-symbol-close-brace { background-color: #778899; color: white;}
+body.mode-symbols #singing-symbol-backslash { background-color: #A9A9A9; color: white;}
+body.mode-symbols #singing-symbol-pipe { background-color: #D3D3D3; color: black;}
+body.mode-symbols #singing-symbol-semicolon { background-color: #C0C0C0; color: black;}
+body.mode-symbols #singing-symbol-colon { background-color: #808080; color: white;}
+body.mode-symbols #singing-symbol-apostrophe { background-color: #696969; color: white;}
+body.mode-symbols #singing-symbol-quote { background-color: #708090; color: white;}
+body.mode-symbols #singing-symbol-comma { background-color: #5F9EA0; color: white;}
+body.mode-symbols #singing-symbol-less-than { background-color: #B0C4DE; color: black;}
+body.mode-symbols #singing-symbol-period { background-color: #E0FFFF; color: black;}
+body.mode-symbols #singing-symbol-greater-than { background-color: #ADD8E6; color: black;}
+body.mode-symbols #singing-symbol-slash { background-color: #87CEFA; color: black;}
+body.mode-symbols #singing-symbol-question { background-color: #B0E0E6; color: black;}
+
+/* GeoGlitch Mode Colors (Red/Cyan theme) */
+body.mode-geoglitch .letter {
+    background: linear-gradient(145deg, rgba(0,191,255,0.2), rgba(255,0,0,0.2));
+    color: white;
+}
+body.mode-geoglitch .letter:nth-child(odd) { background-color: rgba(255, 0, 0, 0.1); }
+body.mode-geoglitch .letter:nth-child(even) { background-color: rgba(0, 191, 255, 0.1); }
+
+/* Unused Mode Colors (Red/Black) */
+body.mode-unused .letter {
+    background-color: rgba(255, 0, 0, 0.1);
+    color: red;
+}
+body.mode-unused .letter#singing-wynn { background-color: rgba(255, 0, 0, 0.2); }
+body.mode-unused .letter#singing-thorn { background-color: rgba(255, 0, 0, 0.3); }
+body.mode-unused .letter#singing-eth { background-color: rgba(255, 0, 0, 0.4); }
+body.mode-unused .letter#singing-ae { background-color: rgba(255, 0, 0, 0.5); }
+
+/* Greek Mode Colors (Purple/Plum) */
+body.mode-greek .letter {
+    background: linear-gradient(145deg, rgba(147,112,219,0.1), rgba(0,0,0,0.3));
+    color: #DDA0DD; /* Plum */
+}
+/* Optional: Add variations for individual Greek letters if desired */
+body.mode-greek #singing-greek-alpha { background-color: rgba(147, 112, 219, 0.15); }
+body.mode-greek #singing-greek-beta { background-color: rgba(147, 112, 219, 0.18); }
+body.mode-greek #singing-greek-gamma { background-color: rgba(147, 112, 219, 0.21); }
+body.mode-greek #singing-greek-delta { background-color: rgba(147, 112, 219, 0.24); }
+body.mode-greek #singing-greek-epsilon { background-color: rgba(147, 112, 219, 0.27); }
+body.mode-greek #singing-greek-zeta { background-color: rgba(147, 112, 219, 0.3); }
+body.mode-greek #singing-greek-eta { background-color: rgba(147, 112, 219, 0.33); }
+body.mode-greek #singing-greek-theta { background-color: rgba(147, 112, 219, 0.36); }
+body.mode-greek #singing-greek-iota { background-color: rgba(147, 112, 219, 0.39); }
+body.mode-greek #singing-greek-kappa { background-color: rgba(147, 112, 219, 0.42); }
+body.mode-greek #singing-greek-lambda { background-color: rgba(147, 112, 219, 0.45); }
+body.mode-greek #singing-greek-mu { background-color: rgba(147, 112, 219, 0.48); }
+body.mode-greek #singing-greek-nu { background-color: rgba(147, 112, 219, 0.51); }
+body.mode-greek #singing-greek-xi { background-color: rgba(147, 112, 219, 0.54); }
+body.mode-greek #singing-greek-omicron { background-color: rgba(147, 112, 219, 0.57); }
+body.mode-greek #singing-greek-pi { background-color: rgba(147, 112, 219, 0.6); }
+body.mode-greek #singing-greek-rho { background-color: rgba(147, 112, 219, 0.63); }
+body.mode-greek #singing-greek-sigma { background-color: rgba(147, 112, 219, 0.66); }
+body.mode-greek #singing-greek-tau { background-color: rgba(147, 112, 219, 0.69); }
+body.mode-greek #singing-greek-upsilon { background-color: rgba(147, 112, 219, 0.72); }
+body.mode-greek #singing-greek-phi { background-color: rgba(147, 112, 219, 0.75); }
+body.mode-greek #singing-greek-chi { background-color: rgba(147, 112, 219, 0.78); }
+body.mode-greek #singing-greek-psi { background-color: rgba(147, 112, 219, 0.81); }
+body.mode-greek #singing-greek-omega { background-color: rgba(147, 112, 219, 0.84); }
+
+/* Hebrew Mode Colors (Warm blues and golds) */
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-hebrew-aleph { background-color: #4169E1; color: white;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-hebrew-bet { background-color: #1E90FF; color: white;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-hebrew-gimel { background-color: #00BFFF; color: white;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-hebrew-dalet { background-color: #87CEEB; color: black;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-hebrew-he { background-color: #B8860B; color: white;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-hebrew-vav { background-color: #DAA520; color: black;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-hebrew-zayin { background-color: #FFD700; color: black;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-hebrew-het { background-color: #F0E68C; color: black;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-hebrew-tet { background-color: #6495ED; color: white;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-hebrew-yod { background-color: #4682B4; color: white;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-hebrew-kaf { background-color: #5F9EA0; color: white;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-hebrew-lamed { background-color: #20B2AA; color: white;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-hebrew-mem { background-color: #48D1CC; color: black;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-hebrew-nun { background-color: #00CED1; color: white;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-hebrew-samekh { background-color: #40E0D0; color: black;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-hebrew-ayin { background-color: #00FFFF; color: black;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-hebrew-pe { background-color: #E0FFFF; color: black;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-hebrew-tsadi { background-color: #B0E0E6; color: black;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-hebrew-qof { background-color: #ADD8E6; color: black;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-hebrew-resh { background-color: #87CEFA; color: black;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-hebrew-shin { background-color: #B0C4DE; color: black;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-hebrew-tav { background-color: #778899; color: white;}
+
+/* Arabic Mode Colors (Warm oranges and browns) */
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-arabic-alif { background-color: #D2691E; color: white;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-arabic-ba { background-color: #CD853F; color: white;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-arabic-ta { background-color: #DEB887; color: black;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-arabic-tha { background-color: #F4A460; color: black;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-arabic-jeem { background-color: #DAA520; color: black;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-arabic-hha { background-color: #B8860B; color: white;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-arabic-kha { background-color: #FF8C00; color: black;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-arabic-dal { background-color: #FFA500; color: black;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-arabic-dhal { background-color: #FFB84D; color: black;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-arabic-ra { background-color: #FFCC80; color: black;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-arabic-zay { background-color: #8B4513; color: white;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-arabic-seen { background-color: #A0522D; color: white;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-arabic-sheen { background-color: #BC8F8F; color: white;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-arabic-sad { background-color: #D2B48C; color: black;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-arabic-dad { background-color: #DEB887; color: black;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-arabic-taa { background-color: #F5DEB3; color: black;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-arabic-zha { background-color: #D2691E; color: white;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-arabic-ain { background-color: #CD853F; color: white;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-arabic-ghain { background-color: #8B4513; color: white;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-arabic-fa { background-color: #A0522D; color: white;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-arabic-qaf { background-color: #DAA520; color: black;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-arabic-kaf { background-color: #B8860B; color: white;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-arabic-lam { background-color: #FF8C00; color: black;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-arabic-meem { background-color: #FFA500; color: black;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-arabic-noon { background-color: #DEB887; color: black;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-arabic-ha { background-color: #F4A460; color: black;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-arabic-waw { background-color: #BC8F8F; color: white;}
+body:not(.mode-numbers):not(.mode-symbols):not(.mode-geoglitch):not(.mode-unused):not(.mode-pi):not(.mode-greek) #singing-arabic-ya { background-color: #D2B48C; color: black;}
